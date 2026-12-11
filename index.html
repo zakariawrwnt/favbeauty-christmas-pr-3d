@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>favbeauty · Christmas PR Package 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: studio packaging review, warm and precise, like a dieline proof on the bench
+   IDEA: a turntable at a packaging studio with the spec card clipped beside it
+   PICTURE: the house box itself, full screen, opening and coming apart on command
+   COLOUR and TYPE: blush studio ground, berry ink, gold rule; Montserrat for labels, Lora for the name
+   LAYOUT: model fills the window, one calm control card on the left, stacks under the model on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4e3e4,#241419);--card:light-dark(rgba(255,250,250,.9),rgba(40,22,29,.9));
+--ink:light-dark(#3d1522,#f8e8ec);--mute:light-dark(#76525e,#cfaeb8);--line:light-dark(#ebcbd2,#5a3341);--berry:light-dark(#a3274a,#ff9db6);--gold:#c49a4c;--on:light-dark(#a3274a,#ff9db6);--onink:light-dark(#fff,#2a1018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 Montserrat,system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none}
+.panel{position:fixed;top:14px;left:14px;bottom:14px;width:344px;overflow:auto;background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;z-index:3}
+h1{margin:0;font:500 25px/1.1 Lora,serif;color:var(--ink)}
+h1 b{font:800 25px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--berry)}
+.sub{margin:4px 0 0;color:var(--mute);font-size:13px}
+.lbl{margin:16px 0 7px;font-size:12px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.lbl span{font-weight:500;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+button{font:600 12.5px Montserrat,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:6px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center}
+button:hover{border-color:var(--berry)}
+button:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+button.on{background:var(--on);color:var(--onink);border-color:var(--on)}
+.sw{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}
+.detail{border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.detail h3{margin:0 0 4px;font:700 13.5px Montserrat,sans-serif}
+.detail p{margin:0;color:var(--mute);font-size:13px}
+.detail ul{margin:6px 0 0;padding-left:17px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.hint{position:fixed;right:16px;bottom:12px;font-size:13px;color:var(--mute)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--berry);font:600 15px Montserrat,sans-serif;z-index:9;transition:opacity .5s}
+#ref{position:fixed;inset:0;display:none;background:var(--bg);padding:24px 24px 24px 380px;z-index:2}
+#ref img{width:100%;height:100%;object-fit:contain}
+body.refmode #ref{display:block}
+#photo{position:fixed;inset:0;display:none;background:#f4e3e4;padding:16px 16px 16px 370px;z-index:2}
+#photo img{width:100%;height:100%;object-fit:contain}
+body.fotomode #photo{display:block}
+.tag{font:600 12.5px Montserrat,sans-serif;color:#3d1522;background:rgba(255,250,250,.94);border:1px solid #e3b9c4;border-radius:8px;padding:4px 8px;white-space:nowrap;box-shadow:0 2px 8px rgba(80,20,40,.12)}
+.tag small{display:block;font-weight:500;color:#76525e;font-size:12px}
+.dim{font:700 13px Montserrat,sans-serif;color:#fff;background:#a3274a;border-radius:6px;padding:3px 7px;white-space:nowrap}
+#modal{position:fixed;inset:0;background:rgba(30,10,16,.82);display:none;place-items:center;z-index:10}
+#modal .box{text-align:center;color:#fff;max-width:94vw}
+#modal img{max-width:90vw;max-height:78vh;border-radius:8px;display:block;margin:0 auto 10px}
+#modal button{color:#fff;border-color:#fff;margin:8px auto 0}
+@media(max-width:700px){.panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:50%}.hint{display:none}#ref,#photo{padding:10px 10px 52vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="Model 3D Christmas PR package favbeauty"></canvas>
+<div id="labels"></div>
+<div id="load">Memuat model 3D…</div>
+<div id="ref"><img id="refImg" alt="Konsep visual referensi"></div>
+<div id="photo"><img id="photoImg" alt="Foto render box"></div>
+
+<aside class="panel">
+  <h1><b>favbeauty</b> Christmas House</h1>
+  <p class="sub">PR package Natal · bedah 3D, ukuran mengikuti produk</p>
+
+  <div class="grid g3" style="margin-top:12px">
+    <button id="m3d" class="on">3D interaktif</button>
+    <button id="mfoto">Foto render</button>
+    <button id="mref">Konsep</button>
+  </div>
+
+  <div class="lbl">Varian warna <span id="vname">Pink</span></div>
+  <div class="grid" id="variants">
+    <button data-k="white"><i class="sw" style="background:#faf3f3"></i>Putih</button>
+    <button data-k="red"><i class="sw" style="background:#8d0f0f"></i>Merah</button>
+    <button data-k="pink" class="on"><i class="sw" style="background:#fdbcbe"></i>Pink</button>
+    <button data-k="green"><i class="sw" style="background:#013837"></i>Hijau</button>
+  </div>
+
+  <div class="lbl">Kondisi box</div>
+  <div class="grid" id="states">
+    <button data-s="closed" class="on">Tertutup</button>
+    <button data-s="doors">Pintu utama dibuka</button>
+    <button data-s="open">Semua terbuka</button>
+    <button data-s="explode">Bedah (exploded)</button>
+  </div>
+
+  <div class="lbl">Sudut pandang</div>
+  <div class="grid g3" id="views">
+    <button data-v="hero" class="on">3/4 depan</button>
+    <button data-v="front">Depan</button>
+    <button data-v="side">Samping</button>
+    <button data-v="back">Belakang</button>
+    <button data-v="top">Atas</button>
+    <button data-v="roof">Atap &amp; handle</button>
+    <button data-v="interior">Sekat</button>
+    <button data-v="products">Produk</button>
+    <button data-v="doors">Pintu dalam</button>
+  </div>
+
+  <div class="lbl">Detail sudut ini</div>
+  <div class="detail" id="detail"><h3></h3><p></p><ul></ul></div>
+
+  <div class="lbl">Tampilan</div>
+  <div class="grid g3">
+    <button id="tDims">Ukuran</button>
+    <button id="tProd" class="on">Produk</button>
+    <button id="tSpin">Putar</button>
+  </div>
+
+  <div class="lbl">Ukuran total <span>mm</span></div>
+  <table>
+    <tr><td>Total (L × T × D)</td><td>352 × 398 × 82</td></tr>
+    <tr><td>Badan area pintu</td><td>342 × 242 × 78</td></tr>
+    <tr><td>Header logo</td><td>342 × 36 × 78</td></tr>
+    <tr><td>Atap trapesium (bawah / atas × tinggi)</td><td>352 / 243 × 80</td></tr>
+    <tr><td>Handle (tebal 12)</td><td>104 × 40</td></tr>
+    <tr><td>Cerobong, varian Merah &amp; Pink</td><td>29 × 25 × 22</td></tr>
+    <tr><td>Pintu utama, 2 daun</td><td>171 × 242 × 3</td></tr>
+    <tr><td>Ruang dalam</td><td>336 × 236 × 72</td></tr>
+    <tr><td>Dinding / sekat</td><td>3 / 2</td></tr>
+  </table>
+
+  <div class="lbl">Slot produk <span>L × T × D mm</span></div>
+  <table>
+    <tr><td>01 Tumbler 500 mL · Ø60 × 220</td><td>66 × 236 × 70</td></tr>
+    <tr><td>02 Pouch Natal · 150 × 125 × 42</td><td>158 × 133 × 48</td></tr>
+    <tr><td>03 Invisimatte · 82 × 82 × 30</td><td>108 × 88 × 30</td></tr>
+    <tr><td>04 Firming Yogurt POM · 100 × 138</td><td>108 × 146 × 33</td></tr>
+    <tr><td>05 Lip · ±25 × 85</td><td>36 × 101 × 35</td></tr>
+    <tr><td>Jendela ilustrasi (tanpa pintu)</td><td>120 × 101 × 22</td></tr>
+  </table>
+  <p class="note">Tinggi badan dikunci oleh tumbler (220 mm + ganjal 10). Lebar dari 3 kolom slot: 66 + 158 + 108 + sekat + dinding. Header, atap, dan handle diskalakan dari proporsi konsep visual.</p>
+
+  <div class="lbl">Render</div>
+  <button id="hd" style="width:100%">Render HD (PNG)</button>
+  <p class="note">Seret untuk memutar, scroll untuk zoom, klik kanan + seret untuk menggeser. Tekstur diambil dari konsep visual masing-masing warna.</p>
+</aside>
+<div class="hint">seret · scroll · klik kanan</div>
+
+<div id="modal" role="dialog" aria-label="Render HD"><div class="box">
+  <img id="shot" alt="Render HD">
+  <div id="msg">Klik kanan gambar → Simpan gambar</div>
+  <button id="close">Tutup</button>
+</div></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "favbeauty-christmas-pr-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Viewer 3D Christmas PR Package favbeauty (static site untuk Vercel)",
+  "scripts": { "dev": "npx serve ." }
+}
