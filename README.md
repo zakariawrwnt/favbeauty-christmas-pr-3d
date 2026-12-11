@@ -1,5 +1,7 @@
 # favbeauty · Christmas PR Package 3D
 
+**Live:** https://favbeauty-christmas-pr-3d.vercel.app
+
 Situs statis (HTML + three.js dari CDN), siap deploy ke Vercel tanpa build.
 
 ## Deploy ke Vercel
